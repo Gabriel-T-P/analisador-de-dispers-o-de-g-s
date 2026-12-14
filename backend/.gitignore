@@ -1,0 +1,6 @@
+# Ver também .gitignore na raiz do repositório
+.venv/
+__pycache__/
+.pytest_cache/
+out/
+*.egg-info/

@@ -1,0 +1,31 @@
+# Configuração padrão do pipeline (caso HoC_Ideal).
+# Calibração: docs/calibracao-roi-mascara.md e scripts/calibrate.py
+
+video_path: null
+frames_glob: ../data/HoC_Ideal_*.png
+fps: 30
+
+# Sala/planta: só o retângulo azul interno (sem moldura 3D esq./dir./baixo; topo já ok).
+# Frame 1536×793 — calibrado contra bordas do falso-colorido (~x 386–1060, y 45–709).
+roi:
+  x: 394
+  y: 55
+  width: 652
+  height: 655
+
+# Falso-colorido: fundo = azul BGR dominante; gás = demais cores com saturação mínima.
+mask:
+  method: exclude_background_blue
+  blue_min: 200
+  red_max: 70
+  green_max: 70
+  min_saturation: 40
+
+grid:
+  k: 16
+
+temporal:
+  mode: union
+
+output:
+  directory: out/default

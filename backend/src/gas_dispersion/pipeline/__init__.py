@@ -1,0 +1,1 @@
+"""Transformações do pipeline (ROI → máscara → grade → tempo → métricas)."""

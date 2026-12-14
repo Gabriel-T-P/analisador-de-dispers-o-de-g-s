@@ -1,0 +1,1 @@
+"""Leitura de vídeo e frames."""

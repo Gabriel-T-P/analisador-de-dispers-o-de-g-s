@@ -1,0 +1,71 @@
+# ─── Python / backend ───
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+backend/.venv/
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Saídas geradas (pipeline, calibração, jobs da API)
+backend/out/
+
+# ─── Node / frontend ───
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+*.tsbuildinfo
+
+# ─── Secrets e ambiente local ───
+.env
+.env.*
+!.env.example
+
+# ─── Mídia (versionar frames; não vídeos gerados) ───
+data/*.mp4
+
+# ─── Monografia / documentação local (fora do repo do protótipo) ───
+monografia/
+docs/
+monografia_v*.zip
+
+# ─── LaTeX (artefatos soltos, se gerados fora de monografia/) ───
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.bcf
+*.run.xml
+*.out
+*.toc
+*.synctex.gz
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+
+# ─── Regras e config local do editor / agente ───
+.cursor/
+.claude/
+
+# ─── OS / editores ───
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
