@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { analyze, artifactUrl, type AnalyzeResponse } from './api'
 import {
+  DEFAULT_GRID_K,
+  GRID_CELL_PRESETS,
   RESULT_ARTIFACTS,
   RESULT_DISPLAY_ORDER,
   type ResultArtifactKey,
@@ -9,8 +11,6 @@ import { FrameCarousel } from './FrameCarousel'
 import { ServerStatusPanel } from './ServerStatusPanel'
 import { ZoomableImage } from './ZoomableImage'
 import { useServerStatus } from './useServerStatus'
-
-const K_OPTIONS = [8, 9, 10, 11, 12, 13, 14, 15, 16] as const
 
 const GRID_ARTIFACT_KEYS = new Set<ResultArtifactKey>([
   'grid_exposure',
@@ -24,7 +24,7 @@ function formatPercent(fraction: number): string {
 
 export function App() {
   const { status, errorMessage, wakeServer, isReady } = useServerStatus()
-  const [k, setK] = useState<number>(16)
+  const [k, setK] = useState<number>(DEFAULT_GRID_K)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<AnalyzeResponse | null>(null)
@@ -73,8 +73,9 @@ export function App() {
       <section className="section">
         <h2 className="section-title">Parâmetros e execução</h2>
         <p className="section-hint">
-          Grade K×K na sala recortada: célula conta como atingida se houver qualquer
-          pixel de gás naquele instante (τ = 0 na fase atual).
+          Granularidade da grade na sala recortada: cada célula é um bloco K×K em
+          pixels. Célula atingida se houver qualquer pixel de gás (τ = 0 nesta
+          fase).
         </p>
         <ServerStatusPanel
           status={status}
@@ -82,20 +83,26 @@ export function App() {
           onWake={() => void wakeServer()}
         />
         <div className="card controls">
-          <div className="control">
-            <label htmlFor="grid-k">Tamanho da célula (K)</label>
+          <div className="control control--grid-preset">
+            <label htmlFor="grid-k">Tamanho da célula da grade</label>
             <select
               id="grid-k"
               value={k}
               disabled={analyzeBlocked}
               onChange={(e) => setK(Number(e.target.value))}
             >
-              {K_OPTIONS.map((value) => (
-                <option key={value} value={value}>
-                  {value} px
+              {GRID_CELL_PRESETS.map((preset) => (
+                <option key={preset.k} value={preset.k}>
+                  {preset.label}
                 </option>
               ))}
             </select>
+            <span className="control-sublabel">
+              {
+                GRID_CELL_PRESETS.find((preset) => preset.k === k)?.hint ??
+                `blocos de ${k}×${k} pixels`
+              }
+            </span>
           </div>
           <button
             type="button"
@@ -162,8 +169,13 @@ export function App() {
               </div>
               <div className="metric">
                 <div className="metric-value">{result.grid_k}</div>
-                <div className="metric-label">Célula K utilizada</div>
-                <div className="metric-hint">Lado da grade em pixels (K×K).</div>
+                <div className="metric-label">Tamanho da célula (K)</div>
+                <div className="metric-hint">
+                  Lado do bloco K×K em pixels (
+                  {GRID_CELL_PRESETS.find((p) => p.k === result.grid_k)?.label ??
+                    `${result.grid_k} px`}
+                  ).
+                </div>
               </div>
             </div>
 

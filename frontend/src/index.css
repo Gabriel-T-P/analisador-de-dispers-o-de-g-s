@@ -437,6 +437,16 @@ button {
   background: #fff;
 }
 
+.control--grid-preset select {
+  min-width: 11rem;
+}
+
+.control-sublabel {
+  font-size: 0.75rem;
+  color: #6b7280;
+  max-width: 14rem;
+}
+
 .btn-primary {
   padding: 0.55rem 1.25rem;
   border: none;

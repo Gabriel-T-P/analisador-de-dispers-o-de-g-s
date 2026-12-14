@@ -2,6 +2,16 @@ export const API_BASE = import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000'
 
 export const FPS = 30
 
+/** Presets de granularidade da grade (valor enviado à API = lado da célula em px). */
+export const GRID_CELL_PRESETS = [
+  { k: 8, label: 'Muito pequeno', hint: 'células finas — mais detalhe no mapa' },
+  { k: 16, label: 'Pequeno', hint: 'padrão recomendado' },
+  { k: 32, label: 'Médio', hint: 'visão mais agregada' },
+  { k: 42, label: 'Grande', hint: 'células largas — visão geral' },
+] as const
+
+export const DEFAULT_GRID_K = 16
+
 export type DemoFrame = {
   src: string
   sequenceIndex: number
