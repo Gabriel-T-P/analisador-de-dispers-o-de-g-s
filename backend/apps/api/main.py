@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from dataclasses import replace
 from uuid import uuid4
 
@@ -23,6 +24,25 @@ from gas_dispersion.types import GridSpec
 _JOBS_ROOT = backend_root() / "out" / "jobs"
 _PIPELINE_ERRORS = (InvalidRoiError, InvalidTemporalError, VideoIOError, OSError)
 
+_DEFAULT_CORS_ORIGINS = (
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+)
+
+
+def _cors_origins() -> list[str]:
+    """Origens extras via env ``CORS_ORIGINS`` (vírgula), ex. URL do front em produção."""
+    extra = os.environ.get("CORS_ORIGINS", "").strip()
+    origins = list(_DEFAULT_CORS_ORIGINS)
+    if extra:
+        for item in extra.split(","):
+            origin = item.strip().rstrip("/")
+            if origin and origin not in origins:
+                origins.append(origin)
+    return origins
+
 
 def create_app() -> FastAPI:
     _JOBS_ROOT.mkdir(parents=True, exist_ok=True)
@@ -35,12 +55,7 @@ def create_app() -> FastAPI:
 
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=[
-            "http://localhost:5173",
-            "http://127.0.0.1:5173",
-            "http://localhost:3000",
-            "http://127.0.0.1:3000",
-        ],
+        allow_origins=_cors_origins(),
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],

@@ -20,6 +20,8 @@ npm install
 npm run dev
 ```
 
+**API em produção:** `https://backend-for-tcc.onrender.com` — configure `VITE_API_URL` no host do front (ver `.env.production.example`). No Render (backend), defina `CORS_ORIGINS` com a URL do site publicado.
+
 Abra http://localhost:5173
 
 A interface usa **carrossel** nos instantes do vídeo, **clique para ampliar** (lightbox) nos frames e nos mapas de resultado, e mapas em grade com renderização mais nítida ao zoom.
