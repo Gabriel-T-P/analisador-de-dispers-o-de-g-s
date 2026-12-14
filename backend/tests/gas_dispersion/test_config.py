@@ -23,6 +23,15 @@ def test_k_out_of_range(tmp_path: Path):
         load_config(path)
 
 
+def test_k_above_max(tmp_path: Path):
+    data = yaml.safe_load(DEFAULT_CONFIG_PATH.read_text(encoding="utf-8"))
+    data["grid"]["k"] = 50
+    path = tmp_path / "bad.yaml"
+    path.write_text(yaml.dump(data), encoding="utf-8")
+    with pytest.raises(ConfigurationError, match="grid.k"):
+        load_config(path)
+
+
 def test_missing_roi_width(tmp_path: Path):
     data = yaml.safe_load(DEFAULT_CONFIG_PATH.read_text(encoding="utf-8"))
     del data["roi"]["width"]

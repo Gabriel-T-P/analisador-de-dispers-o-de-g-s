@@ -8,7 +8,7 @@ from gas_dispersion.types import GridFrame
 Mask = np.ndarray
 
 _K_MIN = 8
-_K_MAX = 16
+_K_MAX = 42
 
 
 def partition_grid(mask: Mask, k: int) -> GridFrame:

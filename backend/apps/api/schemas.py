@@ -8,7 +8,7 @@ class HealthResponse(BaseModel):
 
 
 class AnalyzeRequest(BaseModel):
-    k: int = Field(default=16, ge=8, le=16, description="Tamanho da célula K×K")
+    k: int = Field(default=16, ge=8, le=42, description="Lado da célula K×K em pixels")
     frame_limit: int | None = Field(
         default=None,
         ge=1,

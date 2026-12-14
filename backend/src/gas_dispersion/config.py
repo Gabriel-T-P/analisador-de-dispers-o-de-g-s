@@ -14,7 +14,7 @@ _REPO_ROOT = _BACKEND_ROOT.parent
 DEFAULT_CONFIG_PATH = _BACKEND_ROOT / "configs" / "default.yaml"
 
 _K_MIN = 8
-_K_MAX = 16
+_K_MAX = 42
 _ALLOWED_COLORSPACES = frozenset({"hsv", "rgb"})
 _ALLOWED_MASK_METHODS = frozenset({"hsv_range", "exclude_background_blue"})
 _ALLOWED_TEMPORAL_MODES = frozenset({"union"})
