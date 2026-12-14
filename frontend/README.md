@@ -20,7 +20,7 @@ npm install
 npm run dev
 ```
 
-**API em produção:** `https://backend-for-tcc.onrender.com` — configure `VITE_API_URL` no host do front (ver `.env.production.example`). No Render (backend), defina `CORS_ORIGINS` com a URL do site publicado.
+**API em produção:** `https://backend-for-tcc.onrender.com` — configure `VITE_API_URL` no Vercel (ver `.env.production.example`). **Front:** https://analisador-de-dispers-o-de-g-s.vercel.app
 
 Abra http://localhost:5173
 

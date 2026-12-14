@@ -32,7 +32,7 @@ python apps/cli.py run --limit 10
 
 **Produção (Render):** [https://backend-for-tcc.onrender.com](https://backend-for-tcc.onrender.com)
 
-No serviço Render, variável de ambiente **`CORS_ORIGINS`**: URL do front (sem barra final), ex. `https://seu-app.pages.dev`. Várias origens: separar por vírgula. Localhost já é permitido no código.
+Origens padrão no código: localhost + `https://analisador-de-dispers-o-de-g-s.vercel.app`. URLs de preview ou domínio extra: **`CORS_ORIGINS`** no Render (vírgula, sem barra final).
 
 Requer `pip install -e ".[api,dev]"`. A partir de `backend/`:
 
