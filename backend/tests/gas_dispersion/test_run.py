@@ -49,6 +49,10 @@ def test_run_analysis_writes_artifacts(tmp_path: Path):
     assert result.affected_cell_fraction > 0.0
     assert (out_dir / "union_mask.png").is_file()
     assert (out_dir / "grid_exposure.png").is_file()
+    cells = json.loads((out_dir / "grid_exposure_cells.json").read_text(encoding="utf-8"))
+    assert cells["grid_k"] == 8
+    assert cells["metric"] == "exposure"
+    assert len(cells["exposure"]) == cells["rows"]
     metrics = json.loads((out_dir / "metrics.json").read_text(encoding="utf-8"))
     assert metrics["frame_count"] == 3
     assert metrics["grid_k"] == 8

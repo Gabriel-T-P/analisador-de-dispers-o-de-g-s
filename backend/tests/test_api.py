@@ -35,3 +35,9 @@ def test_analyze_limit_one(client: TestClient) -> None:
     png = client.get(body["artifacts"]["union_mask"])
     assert png.status_code == 200
     assert png.headers["content-type"] == "image/png"
+
+    cells = client.get(body["artifacts"]["grid_exposure_cells"])
+    assert cells.status_code == 200
+    payload = cells.json()
+    assert payload["metric"] == "exposure"
+    assert payload["grid_k"] == 16

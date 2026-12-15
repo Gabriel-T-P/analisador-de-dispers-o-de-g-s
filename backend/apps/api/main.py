@@ -94,6 +94,7 @@ def create_app() -> FastAPI:
                 grid_union=f"{prefix}/grid_union.png",
                 grid_exposure=f"{prefix}/grid_exposure.png",
                 grid_peak_occupancy=f"{prefix}/grid_peak_occupancy.png",
+                grid_exposure_cells=f"{prefix}/grid_exposure_cells.json",
                 metrics=f"{prefix}/metrics.json",
             ),
         )
