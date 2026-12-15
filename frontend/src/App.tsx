@@ -60,11 +60,7 @@ export function App() {
       </header>
 
       <section className="section">
-        <h2 className="section-title">Simulação — instantes do vídeo</h2>
-        <p className="section-hint">
-          Navegue entre instantes representativos. O botão &quot;Analisar sequência&quot;
-          processa todos os frames no servidor, não apenas o instante exibido.
-        </p>
+        <h2 className="section-title">Exemplos do material original</h2>
         <div className="card">
           <FrameCarousel />
         </div>
@@ -83,40 +79,47 @@ export function App() {
           onWake={() => void wakeServer()}
         />
         <div className="card controls">
-          <div className="control control--grid-preset">
-            <label htmlFor="grid-k">Tamanho da célula da grade</label>
-            <select
-              id="grid-k"
-              value={k}
-              disabled={analyzeBlocked}
-              onChange={(e) => setK(Number(e.target.value))}
-            >
-              {GRID_CELL_PRESETS.map((preset) => (
-                <option key={preset.k} value={preset.k}>
-                  {preset.label}
-                </option>
-              ))}
-            </select>
-            <span className="control-sublabel">
-              {
-                GRID_CELL_PRESETS.find((preset) => preset.k === k)?.hint ??
-                `blocos de ${k}×${k} pixels`
-              }
-            </span>
+          <div className="controls__row">
+            <div className="control control--grid-preset">
+              <label htmlFor="grid-k">Tamanho da célula da grade</label>
+              <select
+                id="grid-k"
+                value={k}
+                disabled={analyzeBlocked}
+                onChange={(e) => setK(Number(e.target.value))}
+              >
+                {GRID_CELL_PRESETS.map((preset) => (
+                  <option key={preset.k} value={preset.k}>
+                    {preset.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="control control--action">
+              <span className="control-label-spacer" aria-hidden="true">
+                &nbsp;
+              </span>
+              <button
+                type="button"
+                className="btn-primary"
+                disabled={analyzeBlocked}
+                onClick={handleAnalyze}
+                title={
+                  !isReady
+                    ? 'Aguarde o servidor ficar pronto ou use Acordar servidor'
+                    : undefined
+                }
+              >
+                {loading ? 'Processando sequência…' : 'Analisar sequência'}
+              </button>
+            </div>
           </div>
-          <button
-            type="button"
-            className="btn-primary"
-            disabled={analyzeBlocked}
-            onClick={handleAnalyze}
-            title={
-              !isReady
-                ? 'Aguarde o servidor ficar pronto ou use Acordar servidor'
-                : undefined
+          <p className="control-sublabel">
+            {
+              GRID_CELL_PRESETS.find((preset) => preset.k === k)?.hint ??
+              `blocos de ${k}×${k} pixels`
             }
-          >
-            {loading ? 'Processando sequência…' : 'Analisar sequência'}
-          </button>
+          </p>
         </div>
         {!isReady && status !== 'checking' && (
           <p className="section-hint analyze-gate-hint">

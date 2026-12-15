@@ -4,10 +4,10 @@ export const FPS = 30
 
 /** Presets de granularidade da grade (valor enviado à API = lado da célula em px). */
 export const GRID_CELL_PRESETS = [
-  { k: 8, label: 'Muito pequeno', hint: 'células finas — mais detalhe no mapa' },
-  { k: 16, label: 'Pequeno', hint: 'padrão recomendado' },
-  { k: 32, label: 'Médio', hint: 'visão mais agregada' },
-  { k: 42, label: 'Grande', hint: 'células largas — visão geral' },
+  { k: 8, label: 'Muito pequeno', hint: 'células finas — 8px' },
+  { k: 16, label: 'Pequeno', hint: 'padrão recomendado — 16px' },
+  { k: 32, label: 'Médio', hint: 'visão mais agregada — 32px' },
+  { k: 42, label: 'Grande', hint: 'células largas — visão geral — 42px' },
 ] as const
 
 export const DEFAULT_GRID_K = 16

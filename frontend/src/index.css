@@ -412,6 +412,12 @@ button {
 
 .controls {
   display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.controls__row {
+  display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 1rem 1.5rem;
@@ -423,10 +429,17 @@ button {
   gap: 0.35rem;
 }
 
-.control label {
+.control label,
+.control-label-spacer {
   font-size: 0.8rem;
   font-weight: 500;
   color: #374151;
+  line-height: 1.25;
+}
+
+.control-label-spacer {
+  visibility: hidden;
+  user-select: none;
 }
 
 .control select {
@@ -441,16 +454,41 @@ button {
   min-width: 11rem;
 }
 
+/* Select e botão de análise com a mesma caixa na linha de controles */
+.controls__row select,
+.controls__row .btn-primary {
+  box-sizing: border-box;
+  height: 2.375rem;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  font-family: inherit;
+  border-radius: 6px;
+}
+
+.controls__row select {
+  min-width: 11rem;
+  padding-right: 2rem;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #111827;
+  cursor: pointer;
+}
+
+.controls__row .btn-primary {
+  padding: 0 1.25rem;
+  white-space: nowrap;
+}
+
 .control-sublabel {
+  margin: 0;
   font-size: 0.75rem;
   color: #6b7280;
-  max-width: 14rem;
+  max-width: 22rem;
 }
 
 .btn-primary {
-  padding: 0.55rem 1.25rem;
   border: none;
-  border-radius: 6px;
   background: #1f3a5f;
   color: #fff;
   font-weight: 500;
