@@ -8,6 +8,7 @@ import {
   type ResultArtifactKey,
 } from './config'
 import { FrameCarousel } from './FrameCarousel'
+import { GridExposureExplorer } from './GridExposureExplorer'
 import { ServerStatusPanel } from './ServerStatusPanel'
 import { ZoomableImage } from './ZoomableImage'
 import { useServerStatus } from './useServerStatus'
@@ -181,6 +182,23 @@ export function App() {
                 </div>
               </div>
             </div>
+
+            {result.artifacts.grid_exposure_cells && (
+              <article className="result-item result-item--interactive">
+                <h3>Exposição por célula</h3>
+                <p>
+                  Sobre o mapa de área atingida no tempo, cada célula da malha K×K
+                  mostra, ao passar o mouse, a fração da sequência em que houve
+                  detecção de gás naquela célula.
+                </p>
+                <GridExposureExplorer
+                  unionMaskPath={result.artifacts.union_mask}
+                  cellsPath={result.artifacts.grid_exposure_cells}
+                  gridK={result.grid_k}
+                  frameCount={result.frame_count}
+                />
+              </article>
+            )}
 
             <div className="result-grid">
               {RESULT_DISPLAY_ORDER.map((key: ResultArtifactKey) => {

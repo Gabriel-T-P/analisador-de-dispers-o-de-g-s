@@ -570,3 +570,75 @@ button {
   font-size: 0.9rem;
   color: #6b7280;
 }
+
+.result-item--interactive {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.grid-exposure-explorer__hint {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin: 0 0 0.75rem;
+  max-width: 48rem;
+}
+
+.grid-exposure-explorer__hint strong {
+  font-weight: 600;
+  color: #374151;
+}
+
+.grid-exposure-explorer__stage {
+  position: relative;
+  max-width: 100%;
+  width: fit-content;
+  line-height: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  cursor: crosshair;
+}
+
+.grid-exposure-explorer__mask {
+  display: block;
+  max-width: min(100%, 652px);
+  height: auto;
+}
+
+.grid-exposure-explorer__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.grid-exposure-explorer__tooltip {
+  position: fixed;
+  z-index: 40;
+  pointer-events: none;
+  padding: 0.5rem 0.65rem;
+  border-radius: 6px;
+  background: #1f2937;
+  color: #f9fafb;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  max-width: 14rem;
+}
+
+.grid-exposure-explorer__tooltip-title {
+  font-weight: 600;
+  margin-bottom: 0.15rem;
+}
+
+.grid-exposure-explorer__tooltip-value {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.grid-exposure-explorer__tooltip-detail {
+  margin-top: 0.2rem;
+  color: #d1d5db;
+}
