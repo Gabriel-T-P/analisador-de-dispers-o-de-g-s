@@ -21,7 +21,7 @@ class ArtifactUrls(BaseModel):
     grid_union: str
     grid_exposure: str
     grid_peak_occupancy: str
-    grid_exposure_cells: str
+    grid_cells: str
     metrics: str
 
 

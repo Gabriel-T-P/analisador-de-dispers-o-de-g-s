@@ -577,19 +577,19 @@ button {
   border-bottom: 1px solid #e5e7eb;
 }
 
-.grid-exposure-explorer__hint {
+.grid-cell-explorer__hint {
   font-size: 0.8rem;
   color: #6b7280;
   margin: 0 0 0.75rem;
   max-width: 48rem;
 }
 
-.grid-exposure-explorer__hint strong {
+.grid-cell-explorer__hint strong {
   font-weight: 600;
   color: #374151;
 }
 
-.grid-exposure-explorer__stage {
+.grid-cell-explorer__stage {
   position: relative;
   max-width: 100%;
   width: fit-content;
@@ -600,13 +600,13 @@ button {
   cursor: crosshair;
 }
 
-.grid-exposure-explorer__mask {
+.grid-cell-explorer__mask {
   display: block;
   max-width: min(100%, 652px);
   height: auto;
 }
 
-.grid-exposure-explorer__overlay {
+.grid-cell-explorer__overlay {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -614,7 +614,7 @@ button {
   touch-action: none;
 }
 
-.grid-exposure-explorer__tooltip {
+.grid-cell-explorer__tooltip {
   position: fixed;
   z-index: 40;
   pointer-events: none;
@@ -628,17 +628,17 @@ button {
   max-width: 14rem;
 }
 
-.grid-exposure-explorer__tooltip-title {
+.grid-cell-explorer__tooltip-title {
   font-weight: 600;
   margin-bottom: 0.15rem;
 }
 
-.grid-exposure-explorer__tooltip-value {
+.grid-cell-explorer__tooltip-value {
   font-size: 0.85rem;
   font-weight: 500;
 }
 
-.grid-exposure-explorer__tooltip-detail {
+.grid-cell-explorer__tooltip-detail {
   margin-top: 0.2rem;
   color: #d1d5db;
 }

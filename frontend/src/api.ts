@@ -5,7 +5,7 @@ export type ArtifactUrls = {
   grid_union: string
   grid_exposure: string
   grid_peak_occupancy: string
-  grid_exposure_cells?: string
+  grid_cells?: string
   metrics: string
 }
 

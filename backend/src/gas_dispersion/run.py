@@ -83,19 +83,26 @@ def _write_outputs(config: AppConfig, result: AnalysisResult) -> None:
     peak_img = expand_grid_to_mask(result.temporal_grid.peak_occupancy, k, height, width)
     cv2.imwrite(str(out_dir / "grid_peak_occupancy.png"), (peak_img * 255).astype(np.uint8))
 
-    exposure_cells = {
+    union_on_grid = partition_grid(result.union_mask, k)
+    grid_cells = {
+        "version": 1,
         "grid_k": k,
         "frame_count": result.temporal_grid.frame_count,
         "rows": int(result.temporal_grid.exposure.shape[0]),
         "cols": int(result.temporal_grid.exposure.shape[1]),
-        "metric": "exposure",
-        "description": (
-            "Fração dos frames em que a célula apresentou ≥1 pixel de gás (0–1)."
-        ),
+        "descriptions": {
+            "exposure": (
+                "Fração dos frames em que a célula apresentou ≥1 pixel de gás (0–1)."
+            ),
+            "union_cell_fraction": (
+                "Fração dos pixels da célula marcados na máscara de união temporal (0–1)."
+            ),
+        },
         "exposure": result.temporal_grid.exposure.tolist(),
+        "union_cell_fraction": union_on_grid.occupancy.tolist(),
     }
-    cells_path = out_dir / "grid_exposure_cells.json"
-    cells_path.write_text(json.dumps(exposure_cells, indent=2) + "\n", encoding="utf-8")
+    cells_path = out_dir / "grid_cells.json"
+    cells_path.write_text(json.dumps(grid_cells, indent=2) + "\n", encoding="utf-8")
 
     metrics = {
         "frame_count": result.frame_count,

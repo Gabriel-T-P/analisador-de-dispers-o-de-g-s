@@ -1,21 +1,16 @@
-import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useId, useRef, useState, type ReactNode } from 'react'
 import { artifactUrl } from './api'
+import type { GridCellMetricMode, GridCellsData } from './gridCells'
 
-export type GridExposureCells = {
-  grid_k: number
-  frame_count: number
-  rows: number
-  cols: number
-  metric: 'exposure'
-  description: string
-  exposure: number[][]
-}
-
-type GridExposureExplorerProps = {
+type GridCellExplorerProps = {
+  mode: GridCellMetricMode
   unionMaskPath: string
-  cellsPath: string
+  cells: GridCellsData
   gridK: number
   frameCount: number
+  hint: ReactNode
+  maskAlt: string
+  overlayAriaLabel: string
 }
 
 type PointerState = {
@@ -25,8 +20,13 @@ type PointerState = {
   clientY: number
 }
 
-function formatExposurePercent(fraction: number): string {
+function formatPercent(fraction: number): string {
   return `${(fraction * 100).toFixed(1).replace('.', ',')}%`
+}
+
+function cellValue(cells: GridCellsData, mode: GridCellMetricMode, row: number, col: number): number {
+  const matrix = mode === 'exposure' ? cells.exposure : cells.union_cell_fraction
+  return matrix[row]?.[col] ?? 0
 }
 
 function imagePointFromEvent(
@@ -47,47 +47,22 @@ function imagePointFromEvent(
   return { x, y }
 }
 
-export function GridExposureExplorer({
+export function GridCellExplorer({
+  mode,
   unionMaskPath,
-  cellsPath,
+  cells,
   gridK,
   frameCount,
-}: GridExposureExplorerProps) {
+  hint,
+  maskAlt,
+  overlayAriaLabel,
+}: GridCellExplorerProps) {
   const clipId = useId()
   const svgRef = useRef<SVGSVGElement>(null)
-  const [cells, setCells] = useState<GridExposureCells | null>(null)
-  const [loadError, setLoadError] = useState<string | null>(null)
   const [imageSize, setImageSize] = useState<{ w: number; h: number } | null>(null)
   const [pointer, setPointer] = useState<PointerState | null>(null)
 
   const maskUrl = artifactUrl(unionMaskPath)
-  const cellsUrl = artifactUrl(cellsPath)
-
-  useEffect(() => {
-    let cancelled = false
-    setCells(null)
-    setLoadError(null)
-    void fetch(cellsUrl)
-      .then(async (res) => {
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`)
-        }
-        return res.json() as Promise<GridExposureCells>
-      })
-      .then((data) => {
-        if (!cancelled) {
-          setCells(data)
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setLoadError('Não foi possível carregar os valores por célula.')
-        }
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [cellsUrl])
 
   const onImageLoad = useCallback((img: HTMLImageElement) => {
     setImageSize({ w: img.naturalWidth, h: img.naturalHeight })
@@ -95,7 +70,7 @@ export function GridExposureExplorer({
 
   const handlePointer = useCallback(
     (event: React.PointerEvent<SVGElement>) => {
-      if (!cells || !imageSize) {
+      if (!imageSize) {
         return
       }
       const pt = imagePointFromEvent(event, svgRef.current!, imageSize.w, imageSize.h)
@@ -107,22 +82,18 @@ export function GridExposureExplorer({
       const row = Math.min(Math.floor(pt.y / gridK), cells.rows - 1)
       setPointer({ row, col, clientX: event.clientX, clientY: event.clientY })
     },
-    [cells, imageSize, gridK],
+    [cells.cols, cells.rows, imageSize, gridK],
   )
 
-  const exposureValue =
-    cells && pointer
-      ? (cells.exposure[pointer.row]?.[pointer.col] ?? 0)
-      : null
+  const value =
+    pointer !== null ? cellValue(cells, mode, pointer.row, pointer.col) : null
 
-  const verticalLines =
-    imageSize && cells
-      ? Array.from({ length: cells.cols + 1 }, (_, i) => i * gridK)
-      : []
-  const horizontalLines =
-    imageSize && cells
-      ? Array.from({ length: cells.rows + 1 }, (_, i) => i * gridK)
-      : []
+  const verticalLines = imageSize
+    ? Array.from({ length: cells.cols + 1 }, (_, i) => i * gridK)
+    : []
+  const horizontalLines = imageSize
+    ? Array.from({ length: cells.rows + 1 }, (_, i) => i * gridK)
+    : []
 
   const highlight =
     pointer && imageSize
@@ -135,33 +106,26 @@ export function GridExposureExplorer({
       : null
 
   return (
-    <div className="grid-exposure-explorer">
-      <p className="grid-exposure-explorer__hint">
-        Mapa binário de área atingida no tempo, com a grade K×K. Passe o mouse ou toque
-        em uma célula para ver a <strong>exposição temporal</strong>: percentual dos{' '}
-        {frameCount} frames em que aquela célula teve gás detectado.
-      </p>
+    <div className="grid-cell-explorer">
+      <p className="grid-cell-explorer__hint">{hint}</p>
 
-      {loadError && <div className="error">{loadError}</div>}
-
-      <div className="grid-exposure-explorer__stage">
+      <div className="grid-cell-explorer__stage">
         <img
-          className="grid-exposure-explorer__mask zoomable-image zoomable-image--pixelated"
+          className="grid-cell-explorer__mask zoomable-image zoomable-image--pixelated"
           src={maskUrl}
-          alt="Mapa de área atingida com grade de exposição"
+          alt={maskAlt}
           onLoad={(e) => onImageLoad(e.currentTarget)}
         />
-        {imageSize && cells && (
+        {imageSize && (
           <svg
             ref={svgRef}
-            className="grid-exposure-explorer__overlay"
+            className="grid-cell-explorer__overlay"
             viewBox={`0 0 ${imageSize.w} ${imageSize.h}`}
             preserveAspectRatio="xMidYMid meet"
             onPointerMove={handlePointer}
             onPointerLeave={() => setPointer(null)}
-            aria-hidden={false}
             role="img"
-            aria-label="Grade interativa de exposição por célula"
+            aria-label={overlayAriaLabel}
           >
             <defs>
               <clipPath id={clipId}>
@@ -192,24 +156,30 @@ export function GridExposureExplorer({
         )}
       </div>
 
-      {pointer && exposureValue !== null && (
+      {pointer && value !== null && (
         <div
-          className="grid-exposure-explorer__tooltip"
+          className="grid-cell-explorer__tooltip"
           style={{
             left: pointer.clientX + 12,
             top: pointer.clientY + 12,
           }}
           role="status"
         >
-          <div className="grid-exposure-explorer__tooltip-title">
+          <div className="grid-cell-explorer__tooltip-title">
             Célula ({pointer.row + 1}, {pointer.col + 1})
           </div>
-          <div className="grid-exposure-explorer__tooltip-value">
-            Exposição: {formatExposurePercent(exposureValue)}
+          <div className="grid-cell-explorer__tooltip-value">
+            {mode === 'exposure' ? (
+              <>Exposição: {formatPercent(value)}</>
+            ) : (
+              <>Área atingida na célula: {formatPercent(value)}</>
+            )}
           </div>
-          <div className="grid-exposure-explorer__tooltip-detail">
-            {Math.round(exposureValue * frameCount)} de {frameCount} frames com gás
-          </div>
+          {mode === 'exposure' && (
+            <div className="grid-cell-explorer__tooltip-detail">
+              {Math.round(value * frameCount)} de {frameCount} frames com gás
+            </div>
+          )}
         </div>
       )}
     </div>
